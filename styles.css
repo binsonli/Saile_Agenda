@@ -1,0 +1,255 @@
+* { box-sizing: border-box; }
+:root { color-scheme: dark; --bg:#0b0b0b; --panel:#121212; --line:#292929; --muted:#858585; --white:#f4f2ed; --soft:#c8c5bf; }
+body { margin:0; background:var(--bg); color:var(--white); font-family:"DM Sans",sans-serif; min-height:100vh; }
+.topbar { height:76px; padding:0 7vw; display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid #202020; }
+.brand { color:var(--white); text-decoration:none; font-size:25px; letter-spacing:-1.5px; font-weight:600; }
+.brand b { font-family:"Playfair Display",serif; font-weight:500; font-style:italic; }
+.top-note, footer, .eyebrow { font-size:10px; letter-spacing:2px; color:var(--muted); }
+main { width:min(1120px,86vw); margin:0 auto; }
+.intro { padding:78px 0 48px; }
+.eyebrow { margin:0 0 17px; }
+h1 { font-family:"Playfair Display",serif; font-size:clamp(44px,6vw,76px); font-weight:500; letter-spacing:-2px; line-height:1.03; margin:0; }
+h1 em { color:#aaa69f; font-weight:500; }
+.intro-copy { color:#a6a39d; font-size:14px; margin-top:22px; }
+.booking-layout { display:grid; grid-template-columns:minmax(0,1.65fr) minmax(270px,.8fr); border:1px solid var(--line); background:var(--panel); }
+.calendar-panel { padding:34px; border-right:1px solid var(--line); }
+.calendar-heading { display:flex; justify-content:space-between; align-items:center; margin-bottom:30px; }
+.calendar-heading .eyebrow { margin-bottom:9px; }
+h2 { font-family:"Playfair Display",serif; font-size:29px; font-weight:500; margin:0; }
+.month-controls { display:flex; gap:8px; }
+.icon-button,.close-button { border:1px solid #383838; background:transparent; color:var(--white); width:37px; height:37px; cursor:pointer; font-size:19px; }
+.icon-button:hover,.close-button:hover { background:#252525; }
+.weekdays,.calendar-grid { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:8px; }
+.weekdays { margin-bottom:10px; }
+.weekdays span { text-align:center; color:#777; font-size:9px; letter-spacing:1px; padding:8px 0; }
+.day { min-height:57px; border:1px solid transparent; background:#191919; color:#777; font:inherit; font-size:13px; cursor:not-allowed; }
+.day.available { color:var(--white); border-color:#393939; cursor:pointer; transition:.18s ease; }
+.day.available:hover { background:#292929; border-color:#aaa69f; }
+.day.outside-month { opacity:.48; }
+.day.outside-month.available { opacity:.72; }
+.day.today { outline:1px solid #d8d4ca; outline-offset:-4px; box-shadow:none; }
+.day.today::after { content:"HOY"; display:block; font-size:7px; letter-spacing:.5px; color:#aaa69f; margin-top:3px; }
+.day.booked { position:relative; color:#e8e5de; background:#302820; border-color:#725b42; cursor:not-allowed; }
+.booked-mark { position:absolute; top:1px; right:5px; color:#e3b77f; font-size:17px; line-height:1; font-weight:500; }
+.day.selected { background:var(--white); color:#101010; border-color:var(--white); }
+.day.empty { background:transparent; border:0; }
+.legend { display:flex; gap:20px; flex-wrap:wrap; margin-top:25px; color:#999; font-size:10px; }
+.legend span { display:flex; align-items:center; gap:7px; }
+.dot { width:7px; height:7px; display:inline-block; border-radius:50%; background:#555; }
+.dot.available { background:#d9d6ce; }.dot.selected { background:#fff; outline:1px solid #888; }.dot.unavailable { background:#454545; }.dot.booked { background:#c89a67; }.dot.today { background:#f4f2ed; outline:1px solid #888; }
+.details-panel { padding:35px 30px; display:flex; flex-direction:column; }
+.details-panel .eyebrow { margin-bottom:25px; }
+.selected-date { min-height:83px; display:flex; align-items:center; font-family:"Playfair Display",serif; font-size:25px; line-height:1.2; }
+.date-placeholder { color:#777; font-size:21px; }
+.detail-rule { height:1px; background:var(--line); margin:24px 0; }
+.detail-row { display:flex; flex-direction:column; gap:6px; margin-bottom:19px; }
+.detail-row span { color:#777; font-size:11px; }
+.detail-row strong { font-size:13px; font-weight:500; }
+.primary-button { width:100%; border:0; background:var(--white); color:#111; padding:16px 18px; font:600 12px "DM Sans",sans-serif; letter-spacing:.3px; cursor:pointer; display:flex; justify-content:space-between; align-items:center; margin-top:auto; }
+.primary-button:disabled { opacity:.35; cursor:not-allowed; }
+.primary-button:not(:disabled):hover { background:#d9d6ce; }
+.fine-print { color:#777; font-size:10px; line-height:1.6; margin:14px 0 0; }
+.bottom-note { display:flex; align-items:center; gap:14px; padding:45px 0; color:#888; font-family:"Playfair Display",serif; font-style:italic; font-size:15px; }
+.small-mark { color:#eee; font-size:22px; }
+footer { border-top:1px solid #202020; padding:22px 7vw; display:flex; justify-content:space-between; }
+dialog { width:min(430px,calc(100% - 32px)); max-height:88vh; overflow-y:auto; overscroll-behavior:contain; border:1px solid #444; background:#141414; color:var(--white); padding:34px; }
+dialog::backdrop { background:rgba(0,0,0,.78); backdrop-filter:blur(3px); }
+dialog form { display:flex; flex-direction:column; }
+.close-button { align-self:flex-end; border:0; font-size:25px; margin:-17px -17px 16px 0; }
+dialog h2 { margin-bottom:9px; }
+.dialog-date { color:#aaa69f; font-size:13px; margin:0 0 25px; }
+label { color:#aaa; font-size:11px; margin:0 0 8px; }
+input, select, textarea { width:100%; background:#0c0c0c; color:#fff; border:1px solid #383838; border-radius:0; padding:13px; margin-bottom:18px; font:13px "DM Sans",sans-serif; outline:none; }
+input:focus, select:focus, textarea:focus { border-color:#aaa; }
+select { color-scheme:dark; cursor:pointer; }
+textarea { min-height:105px; resize:vertical; line-height:1.5; }
+textarea::placeholder, input::placeholder { color:#777; }
+dialog .primary-button { margin-top:8px; }
+@media(max-width:760px) {
+ .topbar { height:65px; padding:0 6vw; }.top-note { font-size:8px; letter-spacing:1px; }
+ main { width:88vw; }.intro { padding:55px 0 34px; } .calendar-panel { padding:22px 15px; border-right:0; border-bottom:1px solid var(--line); }
+ .booking-layout { grid-template-columns:1fr; }.calendar-heading { margin-bottom:20px; } h2 { font-size:25px; }
+ .weekdays,.calendar-grid { gap:4px; }.day { min-height:44px; font-size:12px; }.day.today::after { font-size:6px; margin-top:2px; }.legend { gap:12px; font-size:9px; }
+ .details-panel { padding:25px 22px; min-height:330px; }.bottom-note { padding:32px 0; }
+}
+
+
+.status-message { padding:14px 16px; margin:0 0 18px; font-size:12px; line-height:1.5; border:1px solid var(--line); }
+.status-message.success { color:#d8e8d8; border-color:#42634a; background:#142017; }
+.status-message.error { color:#f0caca; border-color:#704040; background:#241515; }
+.calendar-loading { grid-column:1/-1; color:#999; font-size:12px; padding:20px 0; text-align:center; }
+
+
+
+
+
+
+
+/* =================================
+   BIENVENIDA SAILE iE
+================================= */
+
+.logo-intro {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+
+    background: #000;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+
+    z-index: 999999;
+    overflow: hidden;
+
+    transform: translateY(0);
+    transition: transform 1s cubic-bezier(0.77, 0, 0.18, 1);
+
+    touch-action: none;
+    overscroll-behavior: contain;
+}
+
+/* LOGO */
+
+.logo-intro img.logo-intro-img {
+    display: block;
+
+    width: 220px !important;
+    height: auto !important;
+
+    max-width: 65vw;
+    max-height: 35vh;
+
+    object-fit: contain;
+    margin: 0;
+}
+
+/* BOTÓN BAJAR */
+
+.bajar-intro {
+    position: absolute;
+    bottom: 35px;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+
+    padding: 12px 20px;
+
+    background: transparent;
+    border: none;
+    color: white;
+
+    font-size: 11px;
+    letter-spacing: 4px;
+
+    cursor: pointer;
+}
+
+.bajar-intro .flecha {
+    font-size: 26px;
+    animation: flechaBajar 1.3s ease-in-out infinite;
+}
+
+@keyframes flechaBajar {
+    0%, 100% {
+        transform: translateY(0);
+        opacity: 1;
+    }
+
+    50% {
+        transform: translateY(8px);
+        opacity: 0.4;
+    }
+}
+
+/* CORTINA */
+
+.logo-intro.oculto {
+    transform: translateY(-100%);
+    pointer-events: none;
+}
+
+/* BLOQUEAR SCROLL MIENTRAS ESTÁ EL LOGO */
+
+body.intro-activa {
+    overflow: hidden;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+/* =====================================
+   CALENDARIO PÚBLICO - COLORES
+   ===================================== */
+
+/* Días disponibles: VERDE */
+.day.available {
+    background: #1b2920;
+    border-color: #42634a;
+    color: #d5ead9;
+    cursor: pointer;
+    transition: .18s ease;
+}
+
+.day.available:hover {
+    background: #263b2d;
+    border-color: #668b70;
+}
+
+/* Días reservados: ROJO */
+.day.booked {
+    position: relative;
+    color: #e2b7b7;
+    background: #352222;
+    border-color: #704848;
+    cursor: not-allowed;
+}
+
+/* Marca de reservado */
+.booked-mark {
+    color: #e4a0a0;
+}
+
+/* Día que el cliente selecciona */
+.day.selected {
+    background: #d9c29f;
+    color: #17130e;
+    border-color: #e9d6b9;
+    box-shadow: inset 0 0 0 2px #17130e;
+}
+
+/* Referencias de colores debajo del calendario */
+.dot.available {
+    background: #668b70;
+}
+
+.dot.booked {
+    background: #a85d62;
+}
+
+.dot.unavailable {
+    background: #454545;
+}
+
+/* Día actual */
+.day.today {
+    outline: 1px solid #d8d4ca;
+    outline-offset: -4px;
+}

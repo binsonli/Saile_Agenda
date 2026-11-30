@@ -1,0 +1,11 @@
+PANEL ADMINISTRATIVO SAILE iE
+
+1. Copiá admin.html, admin.js, admin.css y admin-setup.sql a la raíz de tu proyecto.
+2. En Supabase > SQL Editor, ejecutá TODO admin-setup.sql.
+3. En Supabase > Authentication > Users > Add user, creá tu usuario (correo y contraseña). No habilites registros públicos.
+4. Copiá el UUID del usuario creado.
+5. En SQL Editor ejecutá:
+   INSERT INTO public.admin_users (user_id) VALUES ('PEGAR_UUID_AQUI');
+6. Abrí admin.html para iniciar sesión.
+
+La página usa la Publishable Key del proyecto. Nunca agregues la Secret Key al frontend ni a GitHub.

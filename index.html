@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0b0b">
+  <meta name="description" content="Reservá tu sesión fotográfica con Saile iE.">
+  <title>Reservas | Saile iE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  
+<!-- BIENVENIDA SAILE iE -->
+<section id="logoIntro" class="logo-intro">
+
+    <img src="./logo.png" alt="Saile iE" class="logo-intro-img">
+
+    <button id="bajarIntro" class="bajar-intro">
+        <span>BAJAR</span>
+        <span class="flecha">↓</span>
+    </button>
+
+</section>
+  <main>
+
+    
+
+    <section class="intro">
+      <p class="eyebrow">AGENDA DE SESIONES</p>
+      <h1>Tu próxima sesión<br><em>empieza acá.</em></h1>
+      <p class="intro-copy">Elegí una fecha disponible y reservá tu día de fotos.</p>
+    </section>
+
+    <p id="statusMessage" class="status-message" role="status" hidden></p>
+
+    <section class="booking-layout" aria-label="Calendario de reservas">
+      <div class="calendar-panel">
+        <div class="calendar-heading">
+          <div>
+            <p class="eyebrow">DISPONIBILIDAD</p>
+            <h2 id="monthLabel">Mes 2026</h2>
+          </div>
+          <div class="month-controls">
+            <button class="icon-button" id="prevMonth" aria-label="Mes anterior">←</button>
+            <button class="icon-button" id="nextMonth" aria-label="Mes siguiente">→</button>
+          </div>
+        </div>
+        <div class="weekdays" aria-hidden="true">
+          <span>LUN</span><span>MAR</span><span>MIÉ</span><span>JUE</span><span>VIE</span><span>SÁB</span><span>DOM</span>
+        </div>
+        <div class="calendar-grid" id="calendarGrid"></div>
+        <div class="legend">
+          <span><i class="dot available"></i> Disponible</span>
+          <span><i class="dot booked"></i> Reservado</span>
+          <span><i class="dot unavailable"></i> No habilitado</span>
+          <span><i class="dot today"></i> Hoy</span>
+        </div>
+      </div>
+
+      <aside class="details-panel">
+        <p class="eyebrow">TU RESERVA</p>
+        <div class="selected-date" id="selectedDate">
+          <span class="date-placeholder">Elegí un día<br>en el calendario</span>
+        </div>
+        <div class="detail-rule"></div>
+        <div class="detail-row"><span>Modalidad</span><strong>Sesiones, producciones y eventos</strong></div>
+        <div class="detail-row"><span>Organización</span><strong>Turno a coordinar</strong></div>
+        <div class="detail-row"><span>Cupos por fecha</span><strong>1 reserva</strong></div>
+        <button class="primary-button" id="reserveButton" disabled>Solicitar esta fecha <span>↗</span></button>
+        <p class="fine-print">La fecha se confirma cuando recibas la confirmación de Saile iE.</p>
+      </aside>
+    </section>
+
+    <section class="bottom-note">
+      <span class="small-mark">iE</span>
+      <p>Momentos únicos. Historias que permanecen.</p>
+    </section>
+  </main>
+
+  <footer><span>© <span id="year"></span> SAILE iE</span><span>JUJUY · ARGENTINA</span></footer>
+
+  <dialog id="bookingDialog">
+    <form id="bookingForm" method="dialog">
+      <button class="close-button" type="button" id="closeDialog" aria-label="Cerrar">×</button>
+      <p class="eyebrow">SOLICITUD DE RESERVA</p>
+      <h2>Un día para crear.</h2>
+      <p class="dialog-date" id="dialogDate"></p>
+      <label for="modelName">Tu nombre o nombre de contacto</label>
+      <input id="modelName" name="modelName" autocomplete="name" required maxlength="80" placeholder="Nombre y apellido / responsable del evento">
+      <label for="instagram">Instagram</label>
+      <input id="instagram" name="instagram" maxlength="40" placeholder="@tuusuario">
+
+      <label for="reservationType">Tipo de reserva</label>
+      <select id="reservationType" name="reservationType" required>
+        <option value="" disabled selected>Elegí el tipo de trabajo</option>
+        <option value="Sesión fotográfica">Sesión fotográfica</option>
+        <option value="Sesión videográfica">Sesión videográfica</option>
+        <option value="Creación de contenido">Creación de contenido (reels, campañas, etc.)</option>
+        <option value="Evento social">Evento social (cumpleaños, XV, casamientos, etc.)</option>
+        <option value="Evento institucional o empresarial">Evento institucional o empresarial</option>
+        <option value="Otro">Otro</option>
+      </select>
+
+      <label for="timeSlot">Turno / momento del día</label>
+      <select id="timeSlot" name="timeSlot" required>
+        <option value="" disabled selected>Elegí un turno</option>
+        <option value="Mañana">Mañana</option>
+        <option value="Tarde">Tarde</option>
+        <option value="Noche">Noche</option>
+        <option value="A coordinar">A coordinar</option>
+      </select>
+
+      <label for="bookingNotes">¿Qué tenés en mente?</label>
+      <textarea id="bookingNotes" name="bookingNotes" rows="4" maxlength="1200" placeholder="Contanos tu idea, el estilo que buscás, referencias, qué te gustaría hacer..."></textarea>
+
+      <button class="primary-button" type="submit">Enviar solicitud <span>↗</span></button>
+      <p class="fine-print">Tu solicitud quedará registrada y la fecha se marcará como reservada.</p>
+    </form>
+  </dialog>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+ACTUALIZACIÓN VISUAL DEL CALENDARIO — SAILE iE
+
+CAMBIOS INCLUIDOS
+- El calendario muestra seis semanas completas. Así se ven también los primeros días del mes siguiente sin tocar la flecha.
+- Los días de meses vecinos se muestran atenuados. Si uno está disponible, se puede seleccionar directamente.
+- El día actual se marca con un contorno y la etiqueta HOY.
+- Las fechas reservadas aparecen con fondo cálido y una X.
+- La leyenda distingue Disponible, Reservado, No habilitado y Hoy.
+- La consulta pública de reservas devuelve exclusivamente las fechas, nunca nombres ni Instagram.
+
+PASO OBLIGATORIO EN SUPABASE ANTES DE PUBLICAR
+1. Abrir Supabase > SQL Editor.
+2. Abrir el archivo actualizar-calendario.sql de esta carpeta.
+3. Copiar todo su contenido y ejecutarlo.
+4. Confirmar que aparece Success.
+
+DESPUÉS
+- Reemplazar en GitHub Pages los archivos index.html, app.js y styles.css por los de esta carpeta.
+- No hace falta modificar ni volver a ejecutar admin-setup.sql.
+- No modificar las tablas ni borrar reservas existentes.
+- Probar la página pública: debe cargar el calendario y mostrar las fechas reservadas con X.
+
+IMPORTANTE
+El panel de administración y sus archivos se incluyen sin cambios. La función SQL nueva solo revela fechas reservadas para que el calendario público pueda diferenciarlas de los días no habilitados.
